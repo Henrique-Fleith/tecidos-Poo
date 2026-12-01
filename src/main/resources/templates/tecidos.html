@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Estoque de tecidos')}"></head>
+<body>
+<div class="app">
+    <aside th:replace="~{fragments/layout :: menu('estoque')}"></aside>
+    <main class="conteudo">
+        <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+            <h1 class="mb-0">Estoque de tecidos</h1>
+            <a class="btn btn-success" th:href="@{/tecidos/novo}">Cadastrar tecido</a>
+        </div>
+
+        <div class="alert alert-success" th:if="${sucesso}" th:text="${sucesso}">Sucesso</div>
+
+        <div class="card shadow-sm border-0">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light">
+                    <tr>
+                        <th>Nome</th><th>Tipo</th><th>Cor</th>
+                        <th class="text-end">Quantidade (m)</th>
+                        <th class="text-end">Preço por metro</th>
+                        <th class="text-end">Estoque mínimo (m)</th>
+                        <th class="text-end">Ações</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="t : ${tecidos}" th:classappend="${t.estoqueBaixo} ? 'table-warning'">
+                        <td>
+                            <span th:text="${t.nome}">Nome</span>
+                            <span class="badge text-bg-danger ms-1" th:if="${t.estoqueBaixo}">Estoque baixo</span>
+                        </td>
+                        <td th:text="${t.tipo}">Tipo</td>
+                        <td th:text="${t.cor}">Cor</td>
+                        <td class="text-end" th:text="${#numbers.formatDecimal(t.quantidade, 1, 'POINT', 2, 'COMMA')}">0,00</td>
+                        <td class="text-end" th:text="'R$ ' + ${#numbers.formatDecimal(t.precoPorMetro, 1, 'POINT', 2, 'COMMA')}">R$ 0,00</td>
+                        <td class="text-end" th:text="${#numbers.formatDecimal(t.estoqueMinimo, 1, 'POINT', 2, 'COMMA')}">0,00</td>
+                        <td class="text-end text-nowrap">
+                            <a class="btn btn-sm btn-primary" th:href="@{/tecidos/{id}/editar(id=${t.id})}">Editar</a>
+                            <form class="d-inline" method="post"
+                                  th:action="@{/tecidos/{id}/excluir(id=${t.id})}"
+                                  th:data-nome="${t.nome}"
+                                  onsubmit="return confirm('Excluir o tecido ' + this.dataset.nome + '? Esta ação não pode ser desfeita.');">
+                                <button type="submit" class="btn btn-sm btn-outline-danger">Excluir</button>
+                            </form>
+                        </td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(tecidos)}">
+                        <td colspan="7" class="text-center text-muted py-4">Nenhum tecido cadastrado.</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+</div>
+</body>
+</html>

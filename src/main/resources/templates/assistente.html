@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Assistente IA')}"></head>
+<body>
+<div class="app">
+    <aside th:replace="~{fragments/layout :: menu('assistente')}"></aside>
+    <main class="conteudo">
+        <h1>Assistente IA</h1>
+        <p class="text-muted">Pergunte sobre o estoque. As respostas usam os dados reais cadastrados no sistema.</p>
+
+        <div class="mb-3 d-flex flex-wrap gap-2" id="sugestoes">
+            <button type="button" class="btn btn-sm btn-outline-primary">Quais tecidos estão com estoque baixo?</button>
+            <button type="button" class="btn btn-sm btn-outline-primary">Quantos metros de algodão temos disponíveis?</button>
+            <button type="button" class="btn btn-sm btn-outline-primary">Qual tecido possui a maior quantidade em estoque?</button>
+            <button type="button" class="btn btn-sm btn-outline-primary">Qual é o valor total aproximado do nosso estoque?</button>
+            <button type="button" class="btn btn-sm btn-outline-primary">Faça um resumo da situação atual do estoque.</button>
+        </div>
+
+        <div class="chat-caixa mb-3" id="chat" aria-live="polite">
+            <div class="msg ia">Olá! Sou o assistente do TecnoTecido. O que você quer saber sobre o estoque?</div>
+        </div>
+
+        <form id="formPergunta" class="d-flex gap-2">
+            <input type="text" id="pergunta" class="form-control" maxlength="500"
+                   placeholder="Digite sua pergunta sobre o estoque..." autocomplete="off">
+            <button type="submit" id="enviar" class="btn btn-primary">Enviar</button>
+        </form>
+    </main>
+</div>
+
+<script th:inline="javascript">
+    const URL_PERGUNTAR = /*[[@{/assistente/perguntar}]]*/ '/assistente/perguntar';
+    const chat = document.getElementById('chat');
+    const form = document.getElementById('formPergunta');
+    const campo = document.getElementById('pergunta');
+    const botao = document.getElementById('enviar');
+
+    function escapar(texto) {
+        return texto.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function adicionar(classe, texto, comoHtml) {
+        const div = document.createElement('div');
+        div.className = 'msg ' + classe;
+        if (comoHtml) { div.innerHTML = texto; } else { div.textContent = texto; }
+        chat.appendChild(div);
+        chat.scrollTop = chat.scrollHeight;
+        return div;
+    }
+
+    async function enviar(pergunta) {
+        adicionar('usuario', pergunta, false);
+        const aguarde = adicionar('ia', 'Consultando o estoque...', false);
+        botao.disabled = true;
+        try {
+            const resp = await fetch(URL_PERGUNTAR, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ pergunta: pergunta })
+            });
+            let dados = {};
+            try { dados = await resp.json(); } catch (e) { /* resposta sem JSON */ }
+            aguarde.remove();
+            if (resp.ok && dados.resposta) {
+                // escapa o HTML e só habilita **negrito**
+                adicionar('ia', escapar(dados.resposta).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>'), true);
+            } else {
+                adicionar('erro', dados.erro || 'Não foi possível obter a resposta agora. Tente novamente.', false);
+            }
+        } catch (e) {
+            aguarde.remove();
+            adicionar('erro', 'Não foi possível falar com o servidor. Verifique se a aplicação está em execução.', false);
+        } finally {
+            botao.disabled = false;
+            campo.focus();
+        }
+    }
+
+    form.addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        const pergunta = campo.value.trim();
+        if (!pergunta) {
+            adicionar('erro', 'Digite uma pergunta antes de enviar.', false);
+            return;
+        }
+        campo.value = '';
+        enviar(pergunta);
+    });
+
+    document.querySelectorAll('#sugestoes button').forEach(function (b) {
+        b.addEventListener('click', function () { campo.value = b.textContent; campo.focus(); });
+    });
+</script>
+</body>
+</html>

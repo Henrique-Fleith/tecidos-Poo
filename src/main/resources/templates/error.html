@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Erro')}"></head>
+<body>
+<div class="app">
+    <aside th:replace="~{fragments/layout :: menu('')}"></aside>
+    <main class="conteudo">
+        <div class="alert alert-danger">
+            <h1 class="h4" th:text="${titulo ?: 'Não foi possível abrir a página'}">Erro</h1>
+            <p class="mb-0" th:text="${mensagem ?: 'A página não existe ou ocorreu um erro. Volte ao início e tente novamente.'}">Mensagem</p>
+        </div>
+        <a class="btn btn-primary" th:href="@{/}">Voltar ao dashboard</a>
+    </main>
+</div>
+</body>
+</html>

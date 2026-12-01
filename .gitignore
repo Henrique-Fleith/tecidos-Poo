@@ -1,0 +1,31 @@
+# Chaves e configurações locais (NUNCA versionar)
+.env
+*.env
+!.env.example
+application-local.properties
+
+# Build
+target/
+!.mvn/wrapper/maven-wrapper.properties
+
+# IDEs
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+.factorypath
+.apt_generated/
+nbproject/
+*.code-workspace
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
+
+# Temporários e logs
+*.log
+*.tmp
+*.swp
+hs_err_pid*

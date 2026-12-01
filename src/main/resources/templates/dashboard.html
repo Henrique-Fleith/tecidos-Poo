@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Dashboard')}"></head>
+<body>
+<div class="app">
+    <aside th:replace="~{fragments/layout :: menu('dashboard')}"></aside>
+    <main class="conteudo">
+        <h1>Dashboard</h1>
+
+        <div class="row g-3 mb-4">
+            <div class="col-12 col-md-4">
+                <div class="card indicador shadow-sm h-100">
+                    <div class="card-body">
+                        <div class="text-muted">Tipos de tecidos cadastrados</div>
+                        <div class="valor" th:text="${totalTipos}">0</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 col-md-4">
+                <div class="card indicador shadow-sm h-100">
+                    <div class="card-body">
+                        <div class="text-muted">Metros em estoque</div>
+                        <div class="valor" th:text="${#numbers.formatDecimal(totalMetros, 1, 'POINT', 2, 'COMMA')} + ' m'">0 m</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 col-md-4">
+                <div class="card indicador shadow-sm h-100" th:classappend="${estoqueBaixo > 0} ? 'alerta'">
+                    <div class="card-body">
+                        <div class="text-muted">Tecidos com estoque baixo</div>
+                        <div class="valor" th:text="${estoqueBaixo}">0</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card shadow-sm border-0">
+            <div class="card-header bg-white fw-semibold">Últimos tecidos cadastrados</div>
+            <div class="table-responsive">
+                <table class="table align-middle mb-0">
+                    <thead class="table-light">
+                    <tr><th>Nome</th><th>Tipo</th><th>Cor</th><th class="text-end">Quantidade</th><th>Situação</th></tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="t : ${ultimos}">
+                        <td th:text="${t.nome}">Nome</td>
+                        <td th:text="${t.tipo}">Tipo</td>
+                        <td th:text="${t.cor}">Cor</td>
+                        <td class="text-end" th:text="${#numbers.formatDecimal(t.quantidade, 1, 'POINT', 2, 'COMMA')} + ' m'">0 m</td>
+                        <td>
+                            <span class="badge text-bg-danger" th:if="${t.estoqueBaixo}">Estoque baixo</span>
+                            <span class="badge text-bg-success" th:unless="${t.estoqueBaixo}">Normal</span>
+                        </td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(ultimos)}">
+                        <td colspan="5" class="text-center text-muted py-4">
+                            Nenhum tecido cadastrado ainda. <a th:href="@{/tecidos/novo}">Cadastre o primeiro</a>.
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+</div>
+</body>
+</html>

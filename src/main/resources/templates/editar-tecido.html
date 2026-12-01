@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Editar tecido')}"></head>
+<body>
+<div class="app">
+    <aside th:replace="~{fragments/layout :: menu('estoque')}"></aside>
+    <main class="conteudo">
+        <h1>Editar tecido</h1>
+        <div class="card shadow-sm border-0">
+            <div class="card-body">
+        <form th:action="@{/tecidos/{id}(id=${tecido.id})}" th:object="${tecido}" method="post" novalidate>
+            <div class="row g-3">
+                <div class="col-12 col-md-8">
+                    <label class="form-label" for="nome">Nome</label>
+                    <input type="text" id="nome" class="form-control" th:field="*{nome}" th:errorclass="is-invalid" maxlength="100">
+                    <div class="invalid-feedback" th:errors="*{nome}">Erro</div>
+                </div>
+                <div class="col-12 col-md-4">
+                    <label class="form-label" for="tipo">Tipo</label>
+                    <input type="text" id="tipo" class="form-control" th:field="*{tipo}" th:errorclass="is-invalid"
+                           maxlength="100" placeholder="Algodão, poliéster, seda, linho..." list="tipos-sugeridos">
+                    <datalist id="tipos-sugeridos">
+                        <option value="Algodão"></option><option value="Poliéster"></option>
+                        <option value="Seda"></option><option value="Linho"></option>
+                        <option value="Viscose"></option><option value="Lã"></option>
+                    </datalist>
+                    <div class="invalid-feedback" th:errors="*{tipo}">Erro</div>
+                </div>
+                <div class="col-12 col-md-4">
+                    <label class="form-label" for="cor">Cor</label>
+                    <input type="text" id="cor" class="form-control" th:field="*{cor}" th:errorclass="is-invalid" maxlength="50">
+                    <div class="invalid-feedback" th:errors="*{cor}">Erro</div>
+                </div>
+                <div class="col-12 col-md-4">
+                    <label class="form-label" for="quantidade">Quantidade (metros)</label>
+                    <input type="number" step="0.01" min="0" id="quantidade" class="form-control" th:field="*{quantidade}" th:errorclass="is-invalid">
+                    <div class="invalid-feedback" th:errors="*{quantidade}">Erro</div>
+                </div>
+                <div class="col-12 col-md-4">
+                    <label class="form-label" for="precoPorMetro">Preço por metro (R$)</label>
+                    <input type="number" step="0.01" min="0" id="precoPorMetro" class="form-control" th:field="*{precoPorMetro}" th:errorclass="is-invalid">
+                    <div class="invalid-feedback" th:errors="*{precoPorMetro}">Erro</div>
+                </div>
+                <div class="col-12 col-md-4">
+                    <label class="form-label" for="estoqueMinimo">Estoque mínimo (metros)</label>
+                    <input type="number" step="0.01" min="0" id="estoqueMinimo" class="form-control" th:field="*{estoqueMinimo}" th:errorclass="is-invalid">
+                    <div class="invalid-feedback" th:errors="*{estoqueMinimo}">Erro</div>
+                </div>
+            </div>
+            <div class="mt-4 d-flex gap-2">
+                <button type="submit" class="btn btn-primary">Salvar alterações</button>
+                <a class="btn btn-outline-secondary" th:href="@{/tecidos}">Cancelar</a>
+            </div>
+        </form>
+            </div>
+        </div>
+    </main>
+</div>
+</body>
+</html>

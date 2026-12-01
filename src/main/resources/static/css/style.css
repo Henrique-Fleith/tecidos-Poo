@@ -1,0 +1,78 @@
+:root {
+  --fundo: #f2f4f8;
+  --menu: #0f2742;
+  --menu-hover: #1b3d63;
+  --azul: #1d5fd1;
+  --verde: #1b8a5a;
+  --alerta: #c62828;
+  --texto: #1d2733;
+}
+
+body {
+  background: var(--fundo);
+  color: var(--texto);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+.app { display: flex; min-height: 100vh; }
+
+/* ---------- Menu lateral ---------- */
+.sidebar {
+  width: 240px;
+  flex-shrink: 0;
+  background: var(--menu);
+  color: #fff;
+  padding: 1.5rem 1rem;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+}
+.sidebar .marca { font-size: 1.3rem; font-weight: 700; letter-spacing: .2px; }
+.sidebar .marca-sub { font-size: .8rem; color: #9db4cf; margin-bottom: 1.5rem; }
+.sidebar .nav-link {
+  color: #d5e1f0;
+  border-radius: .5rem;
+  padding: .6rem .8rem;
+  margin-bottom: .25rem;
+}
+.sidebar .nav-link:hover { background: var(--menu-hover); color: #fff; }
+.sidebar .nav-link.active { background: var(--azul); color: #fff; font-weight: 600; }
+
+.conteudo { flex: 1; min-width: 0; padding: 2rem; }
+.conteudo h1 { font-size: 1.6rem; font-weight: 700; margin-bottom: 1.25rem; }
+
+/* ---------- Cards do dashboard ---------- */
+.indicador { border: 0; border-left: 5px solid var(--azul); border-radius: .6rem; }
+.indicador.alerta { border-left-color: var(--alerta); }
+.indicador .valor { font-size: 2rem; font-weight: 700; line-height: 1.1; }
+.indicador.alerta .valor { color: var(--alerta); }
+
+.btn-primary { background: var(--azul); border-color: var(--azul); }
+.btn-success { background: var(--verde); border-color: var(--verde); }
+.table-warning, .table-warning > td { --bs-table-bg: #fff4d6; }
+
+/* ---------- Assistente ---------- */
+.chat-caixa {
+  height: 55vh;
+  min-height: 320px;
+  overflow-y: auto;
+  background: #fff;
+  border: 1px solid #dde3ec;
+  border-radius: .6rem;
+  padding: 1rem;
+}
+.msg { max-width: 85%; padding: .65rem .9rem; border-radius: .8rem; margin-bottom: .75rem; white-space: pre-wrap; }
+.msg.usuario { background: var(--azul); color: #fff; margin-left: auto; }
+.msg.ia { background: #eaf0fa; }
+.msg.erro { background: #fdecea; color: #8a1c1c; }
+
+/* ---------- Celular: menu vira barra no topo ---------- */
+@media (max-width: 767.98px) {
+  .app { flex-direction: column; }
+  .sidebar { width: 100%; height: auto; position: static; padding: 1rem; }
+  .sidebar .marca-sub { margin-bottom: .75rem; }
+  .sidebar .nav { flex-direction: row !important; flex-wrap: wrap; gap: .25rem; }
+  .sidebar .nav-link { margin-bottom: 0; padding: .4rem .7rem; font-size: .9rem; }
+  .conteudo { padding: 1rem; }
+  .msg { max-width: 95%; }
+}
